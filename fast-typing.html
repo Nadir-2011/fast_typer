@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>Fast Typing</title> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fast-typing.css">
+    </head>
+
+
+    <body>
+    <div id="mainDiv">
+    <p class="typing-p">Fast Typing</p>
+    <button class="start-button">Start</button>
+    <button id="selectButton" class="select-button">Select Level <span class="rotated">&#10095;</span></button>
+    
+    <div id="selectionsDiv" class="selections-div">
+    <button class="oppenning-button" id="beginnerButton">Beginner</button>
+    <button class="oppenning-button" id="intermediateButton">Intermediate</button>
+    <button class="oppenning-button" id="advancedButton">Advanced</button>
+    </div>
+    </div>
+
+
+    <div id="beginnerDiv" style="display:none">
+    <p class="beginner-time-p"><span id="beginnerTime">50</span> Seconds</p> 
+    <p class="beginner-text-p">
+      The sun is bright.  
+      I like to play games.  
+      Typing is fun and easy.  
+      The cat runs fast.  
+      We drink water every day.  
+      Good friends make us happy.  
+      I see the blue sky.  
+      Books help us learn.  
+    </p>
+    </div>
+
+
+    <div id="intermediateDiv" style="display:none">
+    <p class="beginner-time-p"><span id="intermediateTime">75</span> Seconds</p> 
+    <p class="intermediate-text-p">
+      Typing every day helps us become faster and more confident.  
+      The dog is running in the park while children play with a ball.  
+      Learning new words is exciting and makes reading easier.  
+      I enjoy listening to music when I finish my homework.  
+      Healthy food and water give us the energy to do our best.  
+    </p>
+    </div>
+
+    <div id="advancedDiv" style="display:none">
+    <p class="beginner-time-p"><span id="advancedTime">105</span> Seconds</p> 
+    <p class="advanced-text-p">
+      Typing is an important skill in the modern world.  
+      People use it to write emails, create documents, and share ideas quickly.  
+      The faster you type, the more time you save for other tasks.  
+      At first, it may seem difficult, but practice makes it easier every day.  
+      With patience and focus, anyone can become a fast and accurate typer.
+    </p>
+    </div>
+
+
+
+
+
+    <input id="hiddenInput" type="text" autofocus style="opacity:0; position:absolute; left:-9999px;">
+    <script>
+const mainDiv = document.getElementById("mainDiv");        
+const selectButton = document.getElementById("selectButton");
+const selectionsDiv = document.getElementById("selectionsDiv");
+const beginnerButton = document.getElementById("beginnerButton");
+const intermediateButton = document.getElementById("intermediateButton");
+const advancedButton = document.getElementById("advancedButton");
+const beginnerDiv = document.getElementById("beginnerDiv");
+const startButton = document.querySelector(".start-button");
+const intermediateDiv = document.getElementById("intermediateDiv");
+const advancedDiv = document.getElementById("advancedDiv");
+
+
+let selectedLevel = null;
+4
+selectButton.addEventListener("click", function() {
+    selectionsDiv.style.display = "grid";
+});
+
+beginnerButton.addEventListener("click", function() {
+    selectedLevel = "beginner";
+    startButton.textContent = "Beginner";
+});
+
+intermediateButton.addEventListener("click", function() {
+    selectedLevel = "intermediate";
+    startButton.textContent = "Intermediate";
+});
+
+advancedButton.addEventListener("click", function() {
+    selectedLevel = "advanced";
+    startButton.textContent = "Advanced";
+});
+
+startButton.addEventListener("click", function() {
+
+    beginnerDiv.style.display = "none";
+
+    if (selectedLevel === "beginner") {
+        beginnerDiv.style.display = "block";
+        mainDiv.style.display = "none";
+        beginnerTime.textContent = "beginnerTime - 1"
+    }  
+
+    else if (selectedLevel === "intermediate") {
+        intermediateDiv.style.display = "block";
+        mainDiv.style.display = "none";
+    }
+    else if (selectedLevel === "advanced") {
+        advancedDiv.style.display = "block";
+        mainDiv.style.display = "none";
+    }
+    else {
+        alert("Please choose level!");
+    }
+    
+    });
+
+
+    function renderText(text, container) {
+  container.innerHTML = "";
+  text.split("").forEach(char => {
+    let span = document.createElement("span");
+    span.textContent = char;
+    container.appendChild(span);
+  });
+}
+
+const beginnerTimeEl = document.getElementById("beginnerTime");
+const intermediateTimeEl = document.getElementById("intermediateTime");
+const advancedTimeEl = document.getElementById("advancedTime");
+
+let beginnerTime = parseInt(beginnerTimeEl.textContent);
+let intermediateTime = parseInt(intermediateTimeEl.textContent);
+let advancedTime = parseInt(advancedTimeEl.textContent);
+
+let timer = null;
+
+startButton.addEventListener("click", function() {
+    beginnerDiv.style.display = "none";
+    intermediateDiv.style.display = "none";
+    advancedDiv.style.display = "none";
+
+    clearInterval(timer); 
+
+    if (selectedLevel === "beginner") {
+        mainDiv.style.display = "none";
+        beginnerDiv.style.display = "block";
+
+        let time = beginnerTime;
+        beginnerTimeEl.textContent = time;
+
+        timer = setInterval(() => {
+            time--;
+            beginnerTimeEl.textContent = time;
+            if (time <= 0) {
+                clearInterval(timer);
+                alert("Time is up!");
+            }
+        }, 1000);
+
+    } else if (selectedLevel === "intermediate") {
+        mainDiv.style.display = "none";
+        intermediateDiv.style.display = "block";
+
+        let time = intermediateTime;
+        intermediateTimeEl.textContent = time;
+
+        timer = setInterval(() => {
+            time--;
+            intermediateTimeEl.textContent = time;
+            if (time <= 0) {
+                clearInterval(timer);
+                alert("Time is up!");
+            }
+        }, 1000);
+
+    } else if (selectedLevel === "advanced") {
+        mainDiv.style.display = "none";
+        advancedDiv.style.display = "block";
+
+        let time = advancedTime;
+        advancedTimeEl.textContent = time;
+
+        timer = setInterval(() => {
+            time--;
+            advancedTimeEl.textContent = time;
+            if (time <= 0) {
+                clearInterval(timer);
+                alert("Time is up!");
+            }
+        }, 1000);
+
+    } else {
+        alert("Please choose level!");
+    }
+});
+
+
+
+
+
+function renderText(container, text) {
+  container.innerHTML = "";
+  text.split("").forEach(char => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    container.appendChild(span);
+  });
+}  
+const beginnerText = `The sun is bright.  
+I like to play games.  
+Typing is fun and easy.  
+The cat runs fast.  
+We drink water every day.  
+Good friends make us happy.  
+I see the blue sky.  
+Books help us learn.`;
+
+renderText(document.querySelector(".beginner-text-p"), beginnerText);
+document.body.addEventListener("click", () => {
+  document.getElementById("hiddenInput").focus();
+});
+const hiddenInput = document.getElementById("hiddenInput");
+const beginnerSpans = document.querySelectorAll(".beginner-text-p span");
+
+hiddenInput.addEventListener("input", () => {
+  const value = hiddenInput.value.split("");
+
+  beginnerSpans.forEach((span, index) => {
+    const char = value[index];
+    if (char == null) {
+      span.classList.remove("correct");
+      span.classList.remove("incorrect");
+    } else if (char === span.textContent) {
+      span.classList.add("correct");
+      span.classList.remove("incorrect");
+    } else {
+      span.classList.add("incorrect");
+      span.classList.remove("correct");
+    }
+  });
+});
+function renderText(container, text) {
+  container.innerHTML = "";
+  text.split("").forEach(char => {
+    const span = document.createElement("span");
+    if (char === " ") {
+      span.textContent = " ";
+      span.classList.add("space");
+    } else if (char === "\n") {
+      span.textContent = "↵";
+      span.classList.add("newline");
+    } else {
+      span.textContent = char;
+    }
+    container.appendChild(span);
+  });
+}  
+hiddenInput.addEventListener("input", () => {
+  const value = hiddenInput.value.split("");
+
+  beginnerSpans.forEach((span, index) => {
+    const expectedChar = span.textContent;
+    const typedChar = value[index];
+
+    if (typedChar == null) {
+      span.classList.remove("correct", "incorrect");
+    } 
+    else if (typedChar === expectedChar) {
+      span.classList.add("correct");
+      span.classList.remove("incorrect");
+    } 
+    else {
+      span.classList.add("incorrect");
+      span.classList.remove("correct");
+    }
+  });
+});
+
+const intermediateText = `Typing every day helps us become faster and more confident.
+
+The dog is running in the park while children play with a ball.  
+Learning new words is exciting and makes reading easier.  
+I enjoy listening to music when I finish my homework.  
+Healthy food and water give us the energy to do our best.`;  
+
+const advancedText = `Typing is an important skill in the modern world.  
+People use it to write emails, create documents, and share ideas quickly.  
+The faster you type, the more time you save for other tasks.  
+At first, it may seem difficult, but practice makes it easier every day.  
+With patience and focus, anyone can become a fast and accurate typer.`;  
+
+renderText(document.querySelector(".intermediate-text-p"), intermediateText);
+renderText(document.querySelector(".advanced-text-p"), advancedText);
+hiddenInput.addEventListener("input", () => {
+  let spans;
+  if (selectedLevel === "beginner") {
+    spans = document.querySelectorAll(".beginner-text-p span");
+  } else if (selectedLevel === "intermediate") {
+    spans = document.querySelectorAll(".intermediate-text-p span");
+  } else if (selectedLevel === "advanced") {
+    spans = document.querySelectorAll(".advanced-text-p span");
+  } else {
+    return;
+  }
+
+  const value = hiddenInput.value.split("");
+
+  spans.forEach((span, index) => {
+    const expectedChar = span.textContent;
+    const typedChar = value[index];
+
+    if (typedChar == null) {
+      span.classList.remove("correct", "incorrect");
+    } 
+    else if (typedChar === expectedChar) {
+      span.classList.add("correct");
+      span.classList.remove("incorrect");
+    } 
+    else {
+      span.classList.add("incorrect");
+      span.classList.remove("correct");
+    }
+  });
+});
+
+
+startButton.addEventListener("click", function() {
+    beginnerDiv.style.display = "none";
+    intermediateDiv.style.display = "none";
+    advancedDiv.style.display = "none";
+
+    clearInterval(timer); 
+
+    hiddenInput.disabled = false;
+    hiddenInput.value = "";
+
+    if (selectedLevel === "beginner") {
+        mainDiv.style.display = "none";
+        beginnerDiv.style.display = "block";
+
+        let time = beginnerTime;
+        beginnerTimeEl.textContent = time;
+
+        timer = setInterval(() => {
+            time--;
+            beginnerTimeEl.textContent = time;
+            if (time <= 0) {
+                clearInterval(timer);
+                hiddenInput.disabled = true;  
+                alert("Time is up!");
+            }
+        }, 1000);
+
+    } else if (selectedLevel === "intermediate") {
+        mainDiv.style.display = "none";
+        intermediateDiv.style.display = "block";
+
+        let time = intermediateTime;
+        intermediateTimeEl.textContent = time;
+
+        timer = setInterval(() => {
+            time--;
+            intermediateTimeEl.textContent = time;
+            if (time <= 0) {
+                clearInterval(timer);
+                hiddenInput.disabled = true;
+                alert("Time is up!");
+            }
+        }, 1000);
+
+    } else if (selectedLevel === "advanced") {
+        mainDiv.style.display = "none";
+        advancedDiv.style.display = "block";
+
+        let time = advancedTime;
+        advancedTimeEl.textContent = time;
+
+        timer = setInterval(() => {
+            time--;
+            advancedTimeEl.textContent = time;
+            if (time <= 0) {
+                clearInterval(timer);
+                hiddenInput.disabled = true;
+                alert("Time is up!");
+            }
+        }, 1000);
+
+    } else {
+        alert("Please choose level!");
+    }
+});
+startButton.addEventListener("click", function() {
+    // ... mevcut kodlar
+    hiddenInput.disabled = false;
+    hiddenInput.value = "";
+    
+    // Mobilde klavyeyi açmak için focus
+    setTimeout(() => { 
+        hiddenInput.focus(); 
+    }, 100); // küçük gecikme bazı tarayıcılarda gerekli
+});
+
+document.body.addEventListener("click", () => {
+    if(selectedLevel) hiddenInput.focus();
+});
+    </script>
+    </body>
+
+
+    
+</html>
